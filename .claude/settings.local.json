@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(cmd.exe /c \"where node 2>&1 && node --version && npm --version\")",
+      "Bash(cmd.exe /c \"node --version\")",
+      "Bash(cmd.exe /c \"npm --version\")",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/chris/AppData/Roaming/**)",
+      "Bash(cmd.exe /c \"node --version && npm --version\")",
+      "Bash(export PATH=\"$PATH:/c/Program Files/nodejs:/c/Users/chris/AppData/Roaming/npm\")",
+      "Bash(npm --version)",
+      "Bash(printf '\\\\n')",
+      "Bash(npx create-vite@latest . --template react)",
+      "Bash(npx create-vite@latest temp-portfolio --template react)",
+      "Bash(mv temp-portfolio/* .)",
+      "Bash(mv temp-portfolio/.gitignore .)",
+      "Bash(rm -rf temp-portfolio)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss@3 init -p)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
