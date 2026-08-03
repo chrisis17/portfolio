@@ -18,7 +18,7 @@ const experiences = [
     period: '6 meses',
     type: 'Empresa',
     description:
-      'Empresa de seguridad informática donde desarrollé backends robustos y seguros. Trabajé con arquitecturas orientadas a la protección de datos, implementando autenticación avanzada y control de accesos.',
+      'Empresa de seguridad informática donde desarrollé un backend robusto y escalable con django y postresql. Trabajé con arquitecturas orientadas a la protección de datos, implementando autenticación avanzada y control de accesos.',
     tags: ['Django', 'Python', 'PostgreSQL', 'REST API', 'Seguridad'],
     color: '#0891b2',
   },
@@ -28,7 +28,7 @@ const experiences = [
     period: 'Mar 2025 – Feb 2026',
     type: 'Empresa',
     description:
-      'Desarrollé proyectos fullstack enfocados en automatizar procesos empresariales, integrando modelos de IA en soluciones web escalables. Trabajé con Oracle y MariaDB en entornos de producción de alta exigencia.',
+      'Desarrollé proyectos fullstack enfocados en automatizar procesos de matización integrando modelos de IA. En el proyecto más importante logre reducir el tiempo de un proceso que tardaba 5 minutos a 10 segundos, esto redujo enormemente el trabajo de los matizadores y aumento su productividad',
     tags: ['React', 'Next.js', 'Python', 'MariaDB', 'Oracle', 'IA'],
     color: '#06b6d4',
   },

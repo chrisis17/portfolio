@@ -137,8 +137,8 @@ function ParticleCanvas() {
 
 const stats = [
   { value: 2, suffix: '+', label: 'Años de Exp.' },
-  { value: 15, suffix: '+', label: 'Proyectos' },
-  { value: 3, suffix: '', label: 'Empresas' },
+  { value: 8, suffix: '+', label: 'Proyectos' },
+  { value: 2, suffix: '', label: 'Empresas' },
 ]
 
 function Counter({ target, suffix }) {

@@ -1,8 +1,10 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
-  FiCode, FiMapPin, FiBriefcase, FiBook, FiDownload, FiUser
+  FiCode, FiMapPin, FiBriefcase, FiBook, FiDownload
 } from 'react-icons/fi'
+import profilePhoto from '../assets/hero.png'
+import cvPdf from '../assets/cv-christian-rojas.pdf'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -12,7 +14,7 @@ const fadeUp = {
 const infoItems = [
   { icon: FiBook, label: 'Ciencias de la Computación' },
   { icon: FiMapPin, label: 'Perú' },
-  { icon: FiBriefcase, label: 'Disponible para proyectos' },
+  { icon: FiBriefcase, label: 'Disponible para trabajo o proyectos' },
   { icon: FiCode, label: 'Python · React · Django · Next.js' },
 ]
 
@@ -49,10 +51,14 @@ export default function About() {
             className="flex justify-center"
           >
             <div className="relative">
-              {/* Avatar placeholder */}
+              {/* Photo */}
               <div className="w-64 h-64 md:w-72 md:h-72 rounded-2xl glass-card flex items-center justify-center relative overflow-hidden glow-violet">
                 <div className="absolute inset-0 gradient-bg opacity-10" />
-                <FiUser size={100} className="text-[#7c3aed] opacity-60" />
+                <img
+                  src={profilePhoto}
+                  alt="Christian Rojas"
+                  className="relative w-full h-full object-cover"
+                />
               </div>
 
               {/* Floating badge 1 */}
@@ -65,14 +71,6 @@ export default function About() {
                 Disponible
               </motion.div>
 
-              {/* Floating badge 2 */}
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut', delay: 0.5 }}
-                className="absolute -top-4 -left-6 glass-card rounded-xl px-4 py-3 text-sm font-mono gradient-text font-semibold"
-              >
-                &lt;FullStack /&gt;
-              </motion.div>
             </div>
           </motion.div>
 
@@ -118,7 +116,7 @@ export default function About() {
             </div>
 
             <a
-              href="/cv-christian-rojas.pdf"
+              href={cvPdf}
               download
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl gradient-bg text-white text-sm font-semibold hover:opacity-90 hover:scale-105 transition-all duration-200"
             >

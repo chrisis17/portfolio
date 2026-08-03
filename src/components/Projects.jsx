@@ -1,74 +1,81 @@
 import { useState, useRef } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { FiGithub, FiExternalLink } from 'react-icons/fi'
+import { FiExternalLink } from 'react-icons/fi'
 import {
   HiOutlineChip, HiOutlineShieldCheck, HiOutlineChartBar,
   HiOutlineDesktopComputer, HiOutlineCog, HiOutlineGlobeAlt
 } from 'react-icons/hi'
+import { FaRobot, FaUserSecret } from 'react-icons/fa'
 
 const projects = [
   {
     id: 1,
-    title: 'Sistema de Automatización con IA',
-    desc: 'Plataforma fullstack para la automatización de procesos empresariales mediante modelos de inteligencia artificial. Reducción del 60% en tiempo de procesamiento.',
-    tags: ['Next.js', 'Python', 'MariaDB', 'ML'],
+    title: 'PREDIQ',
+    desc: 'Plataforma de predicción de eventos en Perú, se realizó todo el trabajo base hasta tenerlo en producción',
+    tags: ['Python', 'Claude Code', 'FastAPI', 'Typescript', 'PostreSQL', 'Cloudflare', 'Tailscale', 'Git'],
     category: 'ia',
+    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.prediq.pe%2F?w=1200',
     icon: HiOutlineChip,
     color: '#7c3aed',
     github: '#',
-    live: '#',
+    live: 'https://www.prediq.pe/',
   },
   {
     id: 2,
-    title: 'API de Seguridad Informática',
-    desc: 'Backend robusto para gestión de incidencias de seguridad con autenticación JWT avanzada, control de accesos por roles y auditoría completa de eventos.',
-    tags: ['Django', 'PostgreSQL', 'REST API', 'JWT'],
+    title: 'Cuantos Van',
+    desc: 'Plataforma de juego escalable a plataforma de apuestas, usando cámaras de vigilancia reales públicas',
+    tags: ['Python', 'Open Code - Deepseek', 'Flask', 'PostgreSQL', 'Vercel', 'Git'],
     category: 'backend',
+    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.cuantosvan.com%2F?w=1200',
     icon: HiOutlineShieldCheck,
     color: '#0891b2',
     github: '#',
-    live: '#',
+    live: 'https://www.cuantosvan.com/',
   },
   {
     id: 3,
-    title: 'Dashboard Analítico',
-    desc: 'Aplicación web para visualización y análisis de datos empresariales en tiempo real, con integración de múltiples fuentes y exportación de reportes.',
-    tags: ['React', 'Python', 'Oracle', 'Charts'],
+    title: 'Hotel el Dorado',
+    desc: 'Página web estática totalmente responsive para un hotel, escalable a la conexión con su sistema interno de reservas de habitación que también fue realizado para este proyecto.',
+    tags: ['Python', 'React', 'PostgreSQL'],
     category: 'fullstack',
+    image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.hoteleldorado.pe%2F?w=1200',
     icon: HiOutlineChartBar,
     color: '#06b6d4',
     github: '#',
-    live: '#',
+    live: 'https://www.hoteleldorado.pe/',
   },
   {
     id: 4,
-    title: 'E-Commerce Fullstack',
-    desc: 'Tienda online completa con pasarela de pagos, gestión de inventario, panel de administración y sistema de notificaciones en tiempo real.',
-    tags: ['React', 'Django', 'PostgreSQL', 'Stripe'],
+    title: 'Bot de matizado',
+    desc: 'Proyecto privado - Bot que encontraba los colorantes y porcentajes para obtener un color especìfico, este proyecto redujo el tiempo de un prooceso de matizaciòn de 5 minutos a 10 segundos, esto redujo horas de trabajo al dìa a cada matizador, haciéndolos más eficientes.',
+    tags: ['Python', 'Flask', 'MariaDb', 'Oracle', 'REST API', 'DeepSeek LLM'],
     category: 'fullstack',
-    icon: HiOutlineDesktopComputer,
+    image: null,
+    icon: FaRobot,
     color: '#a78bfa',
     github: '#',
     live: '#',
   },
   {
     id: 5,
-    title: 'Procesador de Datos ML',
-    desc: 'Pipeline de procesamiento de datos con modelos de Machine Learning para clasificación y predicción, integrado con API REST para consumo en tiempo real.',
-    tags: ['Python', 'Scikit-learn', 'FastAPI', 'SQLite'],
+    title: 'Nettabot',
+    desc: 'Proyecto privado - Chatbot analista de datos que mediante la big data completa de la empresa responde consultas a profesionales, este chatbot es usado para generar reportes y consultas para jefes, ingenieros y programadores.',
+    tags: ['Python', 'Fastapi', 'Oracle', 'REST API', 'Gemini LLM'],
     category: 'ia',
-    icon: HiOutlineCog,
+    image: null,
+    icon: FaRobot,
     color: '#7c3aed',
     github: '#',
     live: '#',
   },
   {
     id: 6,
-    title: 'Landing Page Corporativa',
-    desc: 'Sitio web corporativo con animaciones avanzadas, optimización SEO, modo oscuro/claro, soporte multilenguaje y rendimiento de 99/100 en Lighthouse.',
-    tags: ['Next.js', 'Tailwind CSS', 'Framer Motion'],
+    title: 'Imágenes adversariales',
+    desc: 'Tesis de bachiller, usando modelos de ML y DL se construyeron modelos adversariales que como objetivo logrado fue crear unos lentes especiales, los cuales engañaban a los modelos de reconocimiento facial para pasar por otra persona objetivo.',
+    tags: ['Python', 'Maching Learning','Deep Learning', 'Computer Vision'],
     category: 'frontend',
-    icon: HiOutlineGlobeAlt,
+    image: null,
+    icon: FaUserSecret,
     color: '#06b6d4',
     github: '#',
     live: '#',
@@ -156,37 +163,46 @@ export default function Projects() {
                     style={{ background: `linear-gradient(to right, ${project.color}, transparent)` }}
                   />
 
-                  {/* Icon area */}
-                  <div
-                    className="h-36 flex items-center justify-center relative overflow-hidden"
-                    style={{ background: `${project.color}0a` }}
-                  >
-                    <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"
-                      style={{ background: project.color }}
-                    />
-                    <Icon
-                      size={56}
-                      style={{ color: project.color, opacity: 0.7 }}
-                    />
+                  {/* Icon / Image area */}
+                  <div className="h-36 flex items-center justify-center relative overflow-hidden">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <>
+                        <div
+                          className="absolute inset-0 transition-opacity duration-300"
+                          style={{ background: `${project.color}0a` }}
+                        />
+                        <div
+                          className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"
+                          style={{ background: project.color }}
+                        />
+                        <Icon
+                          size={56}
+                          style={{ color: project.color, opacity: 0.7 }}
+                        />
+                      </>
+                    )}
 
                     {/* Overlay links */}
-                    <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-[rgba(5,5,15,0.7)]">
-                      <a
-                        href={project.github}
-                        className="w-10 h-10 flex items-center justify-center rounded-full glass text-white hover:scale-110 transition-transform"
-                        onClick={e => e.stopPropagation()}
-                      >
-                        <FiGithub size={18} />
-                      </a>
-                      <a
-                        href={project.live}
-                        className="w-10 h-10 flex items-center justify-center rounded-full glass text-white hover:scale-110 transition-transform"
-                        onClick={e => e.stopPropagation()}
-                      >
-                        <FiExternalLink size={18} />
-                      </a>
-                    </div>
+                    {project.live !== '#' && (
+                      <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-[rgba(5,5,15,0.7)]">
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-10 h-10 flex items-center justify-center rounded-full glass text-white hover:scale-110 transition-transform"
+                          onClick={e => e.stopPropagation()}
+                        >
+                          <FiExternalLink size={18} />
+                        </a>
+                      </div>
+                    )}
                   </div>
 
                   <div className="p-5">

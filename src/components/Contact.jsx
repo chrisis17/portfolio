@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { FiMail, FiLinkedin, FiGithub, FiSend, FiCheck, FiPhone } from 'react-icons/fi'
+import { FiMail, FiLinkedin, FiGithub, FiPhone } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
 
 const contactLinks = [
   {
@@ -36,17 +37,6 @@ const contactLinks = [
 export default function Contact() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const [sent, setSent] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-
-  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
-
-  const handleSubmit = e => {
-    e.preventDefault()
-    // Integra con Formspree: cambia la action del form por tu endpoint
-    setSent(true)
-    setTimeout(() => setSent(false), 4000)
-  }
 
   return (
     <section id="contacto" className="section-padding bg-bg-secondary relative overflow-hidden">
@@ -124,94 +114,45 @@ export default function Contact() {
             </motion.div>
           </motion.div>
 
-          {/* Form */}
-          <motion.form
+          {/* WhatsApp CTA */}
+          <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            onSubmit={handleSubmit}
-            className="glass-card rounded-2xl p-6 flex flex-col gap-4"
+            className="flex flex-col justify-center"
           >
-            <div className="grid grid-cols-2 gap-4">
-              <div className="col-span-2 sm:col-span-1">
-                <label className="block text-xs text-[#8892b0] mb-1.5 font-medium">Nombre</label>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="Tu nombre"
-                  className="w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(124,58,237,0.15)] rounded-lg px-4 py-2.5 text-sm text-white placeholder-[#8892b0] outline-none focus:border-[rgba(124,58,237,0.5)] focus:ring-1 focus:ring-[rgba(124,58,237,0.2)] transition-all"
-                />
+            <div className="glass-card rounded-2xl p-8 text-center">
+              <div
+                className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
+                style={{ background: '#25d36618' }}
+              >
+                <FaWhatsapp size={44} style={{ color: '#25d366' }} />
               </div>
-              <div className="col-span-2 sm:col-span-1">
-                <label className="block text-xs text-[#8892b0] mb-1.5 font-medium">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="tu@email.com"
-                  className="w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(124,58,237,0.15)] rounded-lg px-4 py-2.5 text-sm text-white placeholder-[#8892b0] outline-none focus:border-[rgba(124,58,237,0.5)] focus:ring-1 focus:ring-[rgba(124,58,237,0.2)] transition-all"
-                />
-              </div>
+              <h3 className="text-xl font-bold mb-3">Escríbeme por WhatsApp</h3>
+              <p className="text-[#8892b0] text-sm mb-8 leading-relaxed">
+                Respondo rápido y sin rodeos. Cuéntame tu idea, proyecto o propuesta
+                laboral y te responderé en menos de 24 horas.
+              </p>
+              <motion.a
+                href="https://wa.me/51929848297"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center gap-3 px-8 py-4 rounded-xl font-bold text-white text-base glow-violet transition-all duration-300"
+                style={{ background: '#25d366' }}
+              >
+                <FaWhatsapp size={22} />
+                Enviar WhatsApp
+              </motion.a>
+              <p className="text-[#8892b0] text-xs mt-6">
+                O si prefieres, escríbeme a{' '}
+                <a href="mailto:chriskevrojas2@gmail.com" className="text-[#a78bfa] hover:text-[#7c3aed]">
+                  chriskevrojas2@gmail.com
+                </a>
+              </p>
             </div>
-            <div>
-              <label className="block text-xs text-[#8892b0] mb-1.5 font-medium">Asunto</label>
-              <input
-                type="text"
-                name="subject"
-                value={form.subject}
-                onChange={handleChange}
-                placeholder="¿En qué puedo ayudarte?"
-                className="w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(124,58,237,0.15)] rounded-lg px-4 py-2.5 text-sm text-white placeholder-[#8892b0] outline-none focus:border-[rgba(124,58,237,0.5)] focus:ring-1 focus:ring-[rgba(124,58,237,0.2)] transition-all"
-              />
-            </div>
-            <div>
-              <label className="block text-xs text-[#8892b0] mb-1.5 font-medium">Mensaje</label>
-              <textarea
-                name="message"
-                required
-                rows={5}
-                value={form.message}
-                onChange={handleChange}
-                placeholder="Cuéntame sobre tu proyecto..."
-                className="w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(124,58,237,0.15)] rounded-lg px-4 py-2.5 text-sm text-white placeholder-[#8892b0] outline-none focus:border-[rgba(124,58,237,0.5)] focus:ring-1 focus:ring-[rgba(124,58,237,0.2)] transition-all resize-none"
-              />
-            </div>
-
-            <motion.button
-              type="submit"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm transition-all duration-300 ${
-                sent
-                  ? 'bg-green-500 text-white'
-                  : 'gradient-bg text-white hover:opacity-90 glow-violet'
-              }`}
-            >
-              {sent ? (
-                <>
-                  <FiCheck size={16} />
-                  ¡Mensaje enviado!
-                </>
-              ) : (
-                <>
-                  <FiSend size={16} />
-                  Enviar Mensaje
-                </>
-              )}
-            </motion.button>
-
-            <p className="text-[#8892b0] text-xs text-center">
-              También puedes escribirme directamente a{' '}
-              <a href="mailto:chriskevrojas2@gmail.com" className="text-[#a78bfa] hover:text-[#7c3aed]">
-                chriskevrojas2@gmail.com
-              </a>
-            </p>
-          </motion.form>
+          </motion.div>
         </div>
       </div>
     </section>
